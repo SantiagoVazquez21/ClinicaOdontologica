@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+  <!-- El nombre tiene que ser igual al que usan los JpaController en createEntityManagerFactory -->
+  <persistence-unit name="ClinicaOdontologicaPU" transaction-type="RESOURCE_LOCAL">
+    <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+    <class>logica.Horario</class>
+    <class>logica.Odontologo</class>
+    <class>logica.Paciente</class>
+    <class>logica.Persona</class>
+    <class>logica.Responsable</class>
+    <class>logica.Secretario</class>
+    <class>logica.Turno</class>
+    <class>logica.Usuario</class>
+    <exclude-unlisted-classes>false</exclude-unlisted-classes>
+    <properties>
+      <!-- EclipseLink 4 (jakarta) solo lee "jakarta.persistence.jdbc.*".
+           Con el prefijo viejo "javax." las ignora y queda URL/driver/user en null -->
+      <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/clinica_odontologica?serverTimezone=UTC"/>
+      <property name="jakarta.persistence.jdbc.user" value="root"/>
+      <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+      <property name="jakarta.persistence.jdbc.password" value=""/>
+      <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
+    </properties>
+  </persistence-unit>
+</persistence>
