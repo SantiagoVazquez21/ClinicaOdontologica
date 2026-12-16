@@ -2,6 +2,7 @@ package persistencia;
 
 import java.util.List;
 import logica.Usuario;
+import persistencia.exceptions.NonexistentEntityException;
 
 public class ControladoraPersistencia {
 
@@ -17,8 +18,32 @@ public class ControladoraPersistencia {
     TurnoJpaController turnoJpa = new TurnoJpaController();
     UsuarioJpaController usuarioJpa = new UsuarioJpaController();
 
+    public void crearUsuario(Usuario usu) {
+        usuarioJpa.create(usu);
+    }
+
     public List<Usuario> traerUsuarios() {
         return usuarioJpa.findUsuarioEntities();
+    }
+
+    public void eliminarUsuario(int id) {
+        try {
+            usuarioJpa.destroy(id);
+        } catch (NonexistentEntityException ex) {
+            System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
+    public Usuario traerUsuario(int id) {
+        return usuarioJpa.findUsuario(id);
+    }
+
+    public void editarUsuario(Usuario usu) {
+        try {
+            usuarioJpa.edit(usu);
+        } catch (Exception ex) {
+            System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }
 
 }

@@ -11,6 +11,35 @@ public class ControladoraLogica {
     
     ControladoraPersistencia controlPersis = new ControladoraPersistencia();
 
+    public void crearUsuario(String nombreUsuario, String contrasenia, String rol) {
+        
+        Usuario usu = new Usuario();
+        usu.setNombreUsu(nombreUsuario);
+        usu.setContrasenia(contrasenia);
+        usu.setRol(rol);
+        
+        controlPersis.crearUsuario(usu);
+    }
+
+    public List<Usuario> traerUsuarios() {
+        
+        return controlPersis.traerUsuarios();
+        
+    }
+
+    public void eliminarUsuario(int id) {
+        
+        controlPersis.eliminarUsuario(id);
+    }
+
+    public Usuario traerUsuario(int id) {
+        return controlPersis.traerUsuario(id);
+    }
+
+    public void editarUsuario(Usuario usu) {
+        controlPersis.editarUsuario(usu);
+    }
+
     public boolean comprobarIngreso(String usuario, String contrasenia) {
         
         boolean ingreso = false;
