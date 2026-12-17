@@ -72,6 +72,25 @@ public class ControladoraLogica {
         controlPersis.editarOdontologo(odonto);
     }
 
+    public void crearPaciente(String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fechaNacimiento, boolean tieneOS, String tipoSangre) {
+        
+        Paciente paciente = new Paciente();
+        paciente.setDni(dni);
+        paciente.setNombre(nombre);
+        paciente.setApellido(apellido);
+        paciente.setTelefono(telefono);
+        paciente.setDireccion(direccion);
+        paciente.setFechaNacimiento(fechaNacimiento);
+        paciente.setTieneOS(tieneOS);
+        paciente.setTipoSangre(tipoSangre);
+        
+        controlPersis.crearPaciente(paciente);
+    }
+
+    public List<Paciente> traerPacientes() {
+        return controlPersis.traerPacientes();
+    }
+
     public boolean comprobarIngreso(String usuario, String contrasenia) {
         
         boolean ingreso = false;
