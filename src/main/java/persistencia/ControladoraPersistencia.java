@@ -1,6 +1,7 @@
 package persistencia;
 
 import java.util.List;
+import logica.Odontologo;
 import logica.Usuario;
 import persistencia.exceptions.NonexistentEntityException;
 
@@ -44,6 +45,14 @@ public class ControladoraPersistencia {
         } catch (Exception ex) {
             System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
+    }
+
+    public void crearOdontologo(Odontologo odonto) {
+        odontologoJpa.create(odonto);
+    }
+
+    public List<Odontologo> traerOdontologos() {
+        return odontologoJpa.findOdontologoEntities();
     }
 
 }

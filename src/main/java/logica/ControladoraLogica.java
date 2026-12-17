@@ -1,5 +1,6 @@
 package logica;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import persistencia.ControladoraPersistencia;
@@ -38,6 +39,25 @@ public class ControladoraLogica {
 
     public void editarUsuario(Usuario usu) {
         controlPersis.editarUsuario(usu);
+    }
+
+    public void crearOdontologo(String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fechaNacimiento, String especialidad) {
+        
+        Odontologo odonto = new Odontologo();
+        odonto.setDni(dni);
+        odonto.setNombre(nombre);
+        odonto.setApellido(apellido);
+        odonto.setTelefono(telefono);
+        odonto.setDireccion(direccion);
+        odonto.setFechaNacimiento(fechaNacimiento);
+        odonto.setEspecialidad(especialidad);
+        
+        controlPersis.crearOdontologo(odonto);
+        
+    }
+
+    public List<Odontologo> traerOdontologos() {
+        return controlPersis.traerOdontologos();
     }
 
     public boolean comprobarIngreso(String usuario, String contrasenia) {
