@@ -60,6 +60,18 @@ public class ControladoraLogica {
         return controlPersis.traerOdontologos();
     }
 
+    public void eliminarOdontologo(int id) {
+        controlPersis.eliminarOdontologo(id);
+    }
+
+    public Odontologo traerOdontologo(int id) {
+       return controlPersis.traerOdontologo(id);
+    }
+
+    public void editarOdontologo(Odontologo odonto) {
+        controlPersis.editarOdontologo(odonto);
+    }
+
     public boolean comprobarIngreso(String usuario, String contrasenia) {
         
         boolean ingreso = false;

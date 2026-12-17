@@ -55,4 +55,24 @@ public class ControladoraPersistencia {
         return odontologoJpa.findOdontologoEntities();
     }
 
+    public void eliminarOdontologo(int id) {
+        try {
+            odontologoJpa.destroy(id);
+        } catch (NonexistentEntityException ex) {
+            System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
+    public Odontologo traerOdontologo(int id) {
+        return odontologoJpa.findOdontologo(id);
+    }
+
+    public void editarOdontologo(Odontologo odonto) {
+        try {
+            odontologoJpa.edit(odonto);
+        } catch (Exception ex) {
+            System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
 }
