@@ -91,6 +91,18 @@ public class ControladoraLogica {
         return controlPersis.traerPacientes();
     }
 
+    public void eliminarPaciente(int id) {
+        controlPersis.eliminarPaciente(id);
+    }
+
+    public Paciente traerPaciente(int id) {
+        return controlPersis.traerPaciente(id);
+    }
+
+    public void editarPaciente(Paciente paciente) {
+        controlPersis.editarPaciente(paciente);
+    }
+
     public boolean comprobarIngreso(String usuario, String contrasenia) {
         
         boolean ingreso = false;

@@ -84,4 +84,24 @@ public class ControladoraPersistencia {
        return pacienteJpa.findPacienteEntities();
     }
 
+    public void eliminarPaciente(int id) {
+        try {
+            pacienteJpa.destroy(id);
+        } catch (NonexistentEntityException ex) {
+            System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
+    public Paciente traerPaciente(int id) {
+        return pacienteJpa.findPaciente(id);
+    }
+
+    public void editarPaciente(Paciente paciente) {
+        try {
+            pacienteJpa.edit(paciente);
+        } catch (Exception ex) {
+            System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
 }
