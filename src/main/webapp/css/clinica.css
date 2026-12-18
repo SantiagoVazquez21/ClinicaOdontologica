@@ -1,0 +1,282 @@
+/* =========================================================================
+   Estilos propios de la Clínica Odontológica.
+   Se cargan DESPUES de sb-admin-2.min.css, asi que pisan a la plantilla
+   sin tener que editarla. Si algo no te gusta, borrando este archivo
+   (y su <link>) volves al aspecto original.
+   ========================================================================= */
+
+:root {
+    --verde-900: #04342C;
+    --verde-800: #085041;
+    --verde-600: #0F6E56;
+    --verde-400: #1D9E75;
+    --verde-200: #5DCAA5;
+    --verde-100: #9FE1CB;
+    --verde-50:  #E1F5EE;
+    --texto:        #24302d;
+    --texto-suave:  #5f6b68;
+    --borde:        #e2e8e6;
+    --fondo:        #f4f7f6;
+    --rojo:         #c0392b;
+    --rojo-claro:   #fdecec;
+}
+
+body,
+#content-wrapper {
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+a { color: var(--verde-600); }
+a:hover { color: var(--verde-800); }
+.text-primary { color: var(--verde-600) !important; }
+
+/* ---------- Botones ---------- */
+.btn { border-radius: .5rem; font-weight: 600; }
+
+.btn-primary {
+    background: var(--verde-600);
+    border-color: var(--verde-600);
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:not(:disabled):not(.disabled):active {
+    background: var(--verde-800);
+    border-color: var(--verde-800);
+}
+.btn-primary:focus,
+.btn-light:focus { box-shadow: 0 0 0 .2rem rgba(29, 158, 117, .25); }
+
+.btn-light {
+    background: #fff;
+    border-color: var(--borde);
+    color: var(--texto-suave);
+}
+.btn-light:hover { background: var(--fondo); color: var(--texto); }
+
+/* ---------- Barra lateral ---------- */
+/* La plantilla usa un degrade azul; lo cambiamos por un verde liso */
+.bg-gradient-primary {
+    background: var(--verde-800) !important;
+    background-image: none !important;
+}
+
+.sidebar .sidebar-brand { height: 4.375rem; }
+.sidebar .sidebar-brand-icon { font-size: 1.6rem; }
+.sidebar .sidebar-brand-text { font-size: .95rem; letter-spacing: .02em; text-transform: none; }
+
+.sidebar-dark .sidebar-heading { color: var(--verde-100); opacity: .8; }
+.sidebar-dark hr.sidebar-divider { border-top-color: rgba(255, 255, 255, .12); }
+
+.sidebar-dark .nav-item .nav-link,
+.sidebar-dark .nav-item .nav-link i { color: rgba(255, 255, 255, .75); }
+
+.sidebar-dark .nav-item .nav-link:hover,
+.sidebar-dark .nav-item .nav-link:hover i,
+.sidebar-dark .nav-item.active .nav-link,
+.sidebar-dark .nav-item.active .nav-link i { color: #fff; }
+
+/* En escritorio, los links van mas juntos y la seccion actual se resalta */
+@media (min-width: 768px) {
+    .sidebar:not(.toggled) .nav-item .nav-link {
+        width: auto;
+        margin: 0 .6rem;
+        padding: .55rem .8rem;
+        border-radius: .5rem;
+    }
+    .sidebar:not(.toggled) .nav-item .nav-link:hover { background: rgba(255, 255, 255, .06); }
+    .sidebar:not(.toggled) .nav-item.active .nav-link { background: rgba(255, 255, 255, .12); }
+    .sidebar:not(.toggled) .sidebar-heading { padding-top: .4rem; }
+}
+
+/* ---------- Barra superior ---------- */
+.topbar {
+    box-shadow: none !important;
+    border-bottom: 1px solid var(--borde);
+}
+.topbar .nombre-usuario { color: var(--texto); font-weight: 600; font-size: .85rem; }
+
+.avatar {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--verde-50);
+    color: var(--verde-600);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Encabezado de cada pagina ---------- */
+.encabezado-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.encabezado-pagina h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--texto);
+    margin: 0;
+}
+.encabezado-pagina p {
+    color: var(--texto-suave);
+    margin: .2rem 0 0;
+}
+
+/* ---------- Tarjetas ---------- */
+.card {
+    border: 1px solid var(--borde);
+    border-radius: .75rem;
+    box-shadow: none !important;
+}
+
+/* ---------- Tablas ---------- */
+.tabla-clinica { margin-bottom: 0; }
+.tabla-clinica thead th {
+    background: #f8faf9;
+    color: var(--texto-suave);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    border-top: 0;
+    border-bottom: 1px solid var(--borde);
+    vertical-align: middle;
+}
+/* Las celdas no se parten en dos renglones; si no entran, la tabla scrollea */
+.tabla-clinica th,
+.tabla-clinica td { padding: .75rem .6rem; }
+.tabla-clinica td {
+    white-space: nowrap;
+    vertical-align: middle;
+    border-top: 1px solid var(--borde);
+    color: var(--texto);
+}
+.tabla-clinica tbody tr:hover { background: #fafcfb; }
+.tabla-clinica .col-id { color: var(--texto-suave); width: 3.5rem; }
+.tabla-clinica .nombre { font-weight: 700; }
+
+/* Botones chiquitos de editar / eliminar */
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: .4rem;
+}
+.acciones form { margin: 0; }
+
+.btn-icono {
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: .5rem;
+    border: 1px solid var(--borde);
+    background: #fff;
+    color: var(--texto-suave);
+    transition: background .15s, color .15s, border-color .15s;
+}
+.btn-icono:hover {
+    background: var(--verde-50);
+    border-color: var(--verde-100);
+    color: var(--verde-800);
+}
+.btn-icono.peligro:hover {
+    background: var(--rojo-claro);
+    border-color: #f5c2c2;
+    color: var(--rojo);
+}
+
+/* Etiquetas tipo "pastilla" (Si / No, rol, especialidad) */
+.etiqueta {
+    display: inline-block;
+    padding: .15rem .65rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.etiqueta-si     { background: var(--verde-50); color: var(--verde-800); }
+.etiqueta-no     { background: #eef0f2; color: var(--texto-suave); }
+.etiqueta-neutra { background: #eef3f8; color: #2c4a6b; }
+
+/* DataTables (buscador, paginado) con los colores de la clínica */
+.dataTables_wrapper .row:first-child { margin-bottom: .75rem; }
+.dataTables_wrapper .row:last-child  { margin-top: .75rem; }
+.dataTables_wrapper .dataTables_info { color: var(--texto-suave); font-size: .85rem; }
+.dataTables_wrapper .form-control,
+.dataTables_wrapper .custom-select { border-radius: .5rem; border-color: #d5dcd9; }
+.page-link { color: var(--verde-600); }
+.page-item.active .page-link {
+    background: var(--verde-600);
+    border-color: var(--verde-600);
+}
+
+/* ---------- Formularios ---------- */
+.formulario label {
+    font-size: .8rem;
+    font-weight: 700;
+    color: #3d4845;
+    margin-bottom: .3rem;
+}
+.form-control,
+.custom-select {
+    border-radius: .5rem;
+    border-color: #d5dcd9;
+    color: var(--texto);
+}
+.form-control:focus,
+.custom-select:focus {
+    border-color: var(--verde-400);
+    box-shadow: 0 0 0 .2rem rgba(29, 158, 117, .18);
+}
+.pie-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+    border-top: 1px solid var(--borde);
+    padding-top: 1.25rem;
+    margin-top: .5rem;
+}
+.formulario-angosto { max-width: 560px; }
+
+/* ---------- Inicio (accesos rapidos) ---------- */
+.acceso {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: .75rem;
+    color: var(--texto);
+    transition: border-color .15s, transform .15s;
+}
+.acceso:hover {
+    border-color: var(--verde-200);
+    color: var(--texto);
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+.acceso-icono {
+    flex: 0 0 3rem;
+    height: 3rem;
+    border-radius: .75rem;
+    background: var(--verde-50);
+    color: var(--verde-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+.acceso h2 { font-size: 1rem; font-weight: 800; margin: 0; }
+.acceso p  { font-size: .85rem; color: var(--texto-suave); margin: .15rem 0 0; }
+
+/* ---------- Pie de pagina ---------- */
+.sticky-footer { background: transparent !important; padding: 1.5rem 0; }
+.sticky-footer .copyright { color: var(--texto-suave); }

@@ -2,44 +2,54 @@
 <%@include file="components/header.jsp"%>
 <%@include file="components/bodyprimeraparte.jsp"%>
 
-<h1>Alta Odontologos</h1>
+<div class="encabezado-pagina">
+    <div>
+        <h1>Nuevo odontólogo</h1>
+        <p>Completá los datos del profesional</p>
+    </div>
+</div>
 
-<form class="user" action="SvOdontologos" method="POST">
-                                <div class="form-group col">
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="dni" name="dni"
-                                            placeholder="Dni">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="nombre" name="nombre"
-                                            placeholder="Nombre">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="apellido" name="apellido"
-                                            placeholder="Apellido">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="telefono" name="telefono"
-                                            placeholder="Telefono">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="direccion" name="direccion"
-                                            placeholder="Direccion">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="date" class="form-control form-control-user" id="fechaNac" name="fechaNac"
-                                            placeholder="Fecha de Nacimiento">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="especialidad" name="especialidad"
-                                            placeholder="Especialidad">
-                                    </div>
-                                </div>
-                                
-                                <button class="btn btn-primary btn-user btn-block" type="submit">
-                                    Crear Odontologo
-                                </button>
-                                
-</form>
+<div class="card mb-4">
+    <div class="card-body p-4">
+        <form class="formulario" action="SvOdontologos" method="POST">
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="dni">DNI</label>
+                    <input type="text" class="form-control" id="dni" name="dni" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="fechaNac">Fecha de nacimiento</label>
+                    <input type="date" class="form-control" id="fechaNac" name="fechaNac" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="apellido">Apellido</label>
+                    <input type="text" class="form-control" id="apellido" name="apellido" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="telefono">Teléfono</label>
+                    <input type="text" class="form-control" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="direccion">Dirección</label>
+                    <input type="text" class="form-control" id="direccion" name="direccion" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="especialidad">Especialidad</label>
+                    <input type="text" class="form-control" id="especialidad" name="especialidad"
+                           placeholder="Ortodoncia" required>
+                </div>
+            </div>
+
+            <div class="pie-formulario">
+                <a href="SvOdontologos" class="btn btn-light">Cancelar</a>
+                <button class="btn btn-primary" type="submit">Guardar odontólogo</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <%@include file="components/bodyfinal.jsp"%>

@@ -1,6 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <body id="page-top">
-    
+
     <!-- Validacion Sesion -->
     <% HttpSession misesion = request.getSession();
         String usuario = (String) request.getSession().getAttribute("usuario");
@@ -9,152 +9,111 @@
             response.sendRedirect("sinLogin.jsp");
         }
     %>
-    
-    <!-- Page Wrapper -->
+
     <div id="wrapper">
 
-        <!-- Sidebar -->
+        <!-- Menú lateral -->
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
-            <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.jsp">
-                <div class="sidebar-brand-icon rotate-n-15">
-                    <i class="fas fa-regular fa-tooth"></i>
+                <div class="sidebar-brand-icon">
+                    <i class="fas fa-tooth"></i>
                 </div>
-                <div class="sidebar-brand-text mx-3">Clinica Odontologica</div>
+                <div class="sidebar-brand-text mx-2">Clínica</div>
             </a>
 
-            <!-- Divider -->
             <hr class="sidebar-divider my-0">
 
-            <!-- Nav Item - Dashboard -->
-            <li class="nav-item active">
-                <a class="nav-link" href="">
-                    <i class="fas fa-regular fa-bars"></i>
-                    <span>Menu</span></a>
+            <li class="nav-item">
+                <a class="nav-link" href="index.jsp" data-paginas="index.jsp">
+                    <i class="fas fa-fw fa-home"></i>
+                    <span>Inicio</span>
+                </a>
             </li>
 
-            <!-- Divider -->
             <hr class="sidebar-divider">
 
-            <!-- Heading -->
-            <div class="sidebar-heading">
-                Gestion
+            <div class="sidebar-heading">Odontólogos</div>
+            <li class="nav-item">
+                <a class="nav-link" href="SvOdontologos" data-paginas="verOdontologos.jsp editarOdontologo.jsp">
+                    <i class="fas fa-fw fa-user-md"></i>
+                    <span>Listado</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="altaOdontologo.jsp" data-paginas="altaOdontologo.jsp">
+                    <i class="fas fa-fw fa-plus"></i>
+                    <span>Nuevo odontólogo</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">Pacientes</div>
+            <li class="nav-item">
+                <a class="nav-link" href="SvPacientes" data-paginas="verPacientes.jsp editarPaciente.jsp">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Listado</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="altaPacientes.jsp" data-paginas="altaPacientes.jsp">
+                    <i class="fas fa-fw fa-plus"></i>
+                    <span>Nuevo paciente</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">Usuarios</div>
+            <li class="nav-item">
+                <a class="nav-link" href="SvUsuarios" data-paginas="verUsuarios.jsp editarUsuario.jsp">
+                    <i class="fas fa-fw fa-user-cog"></i>
+                    <span>Listado</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="altaUsuario.jsp" data-paginas="altaUsuario.jsp">
+                    <i class="fas fa-fw fa-plus"></i>
+                    <span>Nuevo usuario</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider d-none d-md-block">
+
+            <!-- Botón para achicar el menú (escritorio) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle" title="Achicar menú"></button>
             </div>
-
-            <!-- Nav Item - Pages Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
-                    aria-expanded="true" aria-controls="collapseTwo">
-                    <i class="fas fa-hospital-user"></i>
-                    <span>Odontologos</span>
-                </a>
-                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Acciones:</h6>
-                        <a class="collapse-item" href="SvOdontologos">Ver Odontologos</a>
-                        <a class="collapse-item" href="altaOdontologo.jsp">Alta Odontologos</a>
-                    </div>
-                </div>
-            </li>
-
-            <!-- Nav Item - Utilities Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
-                    aria-expanded="true" aria-controls="collapseUtilities">
-                    <i class="fas fa-solid fa-user"></i>
-                    <span>Pacientes</span>
-                </a>
-                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Acciones:</h6>
-                        <a class="collapse-item" href="SvPacientes">Ver Pacientes</a>
-                        <a class="collapse-item" href="altaPacientes.jsp">Alta Pacientes</a>
-                    </div>
-                </div>
-            </li>
-            
-            <!-- Nav Item - Utilities Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsers"
-                    aria-expanded="true" aria-controls="collapseUtilities">
-                    <i class="fas fa-solid fa-user"></i>
-                    <span>Usuarios</span>
-                </a>
-                <div id="collapseUsers" class="collapse" aria-labelledby="headingUtilities"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Acciones:</h6>
-                        <a class="collapse-item" href="SvUsuarios">Ver Usuarios</a>
-                        <a class="collapse-item" href="altaUsuario.jsp">Alta Usuarios</a>
-                    </div>
-                </div>
-            </li>
-
-            <!-- Divider -->
-            <hr class="sidebar-divider">      
-
         </ul>
-        <!-- End of Sidebar -->
 
-        <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
-
-            <!-- Main Content -->
             <div id="content">
 
-                <!-- Topbar -->
-                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <!-- Barra superior -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top">
 
-                    <!-- Sidebar Toggle (Topbar) -->
-                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                    <!-- Botón del menú en celular -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3" title="Menú">
                         <i class="fa fa-bars"></i>
                     </button>
 
-                    <!-- Topbar Navbar -->
-                    <ul class="navbar-nav ml-auto">                      
-
-                        <!-- Nav Item - User Information -->
+                    <ul class="navbar-nav ml-auto">
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small"><%= request.getSession().getAttribute("usuario") %></span>
-                                <img class="img-profile rounded-circle"
-                                    src="img/undraw_profile.svg">
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline nombre-usuario"><%= request.getSession().getAttribute("usuario") %></span>
+                                <span class="avatar"><i class="fas fa-user"></i></span>
                             </a>
-                            <!-- Dropdown - User Information -->
-                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
-                                aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Profile
-                                </a>
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Settings
-                                </a>
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Activity Log
-                                </a>
-                                <div class="dropdown-divider"></div>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
                                 <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
                                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Logout
+                                    Cerrar sesión
                                 </a>
                             </div>
                         </li>
-
                     </ul>
-
                 </nav>
-                <!-- End of Topbar -->
 
-                <!-- Begin Page Content -->
+                <!-- Contenido de cada página -->
                 <div class="container-fluid">
-
-                    <!-- Page Heading -->
-                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                        <h1 class="h3 mb-0 text-gray-800">Clinica Odontologica</h1>
-                    </div>

@@ -3,30 +3,40 @@
 <%@include file="components/header.jsp"%>
 <%@include file="components/bodyprimeraparte.jsp"%>
 
-<h1>Edicion de Usuarios</h1>
-
 <% Usuario usu = (Usuario) request.getSession().getAttribute("usuarioEditar"); %>
 
-<form class="user" action="SvEditarUsuario" method="POST">
-                                <div class="form-group col">
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="nombreusu" name="nombreusu"
-                                            placeholder="Nombre Usuario" value="<%= usu.getNombreUsu()%>">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="password" class="form-control form-control-user" id="contrasenia" name="contrasenia"
-                                            placeholder="Contrasenia" value="<%= usu.getContrasenia()%>">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="rol" name="rol"
-                                            placeholder="Rol" value="<%= usu.getRol()%>">
-                                    </div>
-                                </div>
-                                
-                                <button class="btn btn-primary btn-user btn-block" type="submit">
-                                    Guardar Modificacion
-                                </button>
-                                
-</form>
+<div class="encabezado-pagina">
+    <div>
+        <h1>Editar usuario</h1>
+        <p>Modificá los datos y guardá los cambios</p>
+    </div>
+</div>
+
+<div class="card mb-4 formulario-angosto">
+    <div class="card-body p-4">
+        <form class="formulario" action="SvEditarUsuario" method="POST">
+            <div class="form-group">
+                <label for="nombreusu">Nombre de usuario</label>
+                <input type="text" class="form-control" id="nombreusu" name="nombreusu"
+                       value="<%= usu.getNombreUsu()%>" autocomplete="off" required>
+            </div>
+            <div class="form-group">
+                <label for="contrasenia">Contraseña</label>
+                <input type="password" class="form-control" id="contrasenia" name="contrasenia"
+                       value="<%= usu.getContrasenia()%>" autocomplete="new-password" required>
+            </div>
+            <div class="form-group">
+                <label for="rol">Rol</label>
+                <input type="text" class="form-control" id="rol" name="rol"
+                       value="<%= usu.getRol()%>" required>
+            </div>
+
+            <div class="pie-formulario">
+                <a href="SvUsuarios" class="btn btn-light">Cancelar</a>
+                <button class="btn btn-primary" type="submit">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <%@include file="components/bodyfinal.jsp"%>

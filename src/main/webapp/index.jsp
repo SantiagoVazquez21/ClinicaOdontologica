@@ -1,7 +1,42 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html lang="en">
-
 <%@include file="components/header.jsp"%>
 <%@include file="components/bodyprimeraparte.jsp"%>
+
+<div class="encabezado-pagina">
+    <div>
+        <h1>Hola, <%= request.getSession().getAttribute("usuario") %></h1>
+        <p>¿Qué querés hacer hoy?</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 col-xl-4 mb-4">
+        <a class="acceso" href="SvOdontologos">
+            <div class="acceso-icono"><i class="fas fa-user-md"></i></div>
+            <div>
+                <h2>Odontólogos</h2>
+                <p>Ver, editar y dar de alta profesionales</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-4 mb-4">
+        <a class="acceso" href="SvPacientes">
+            <div class="acceso-icono"><i class="fas fa-users"></i></div>
+            <div>
+                <h2>Pacientes</h2>
+                <p>Consultar y mantener la ficha de cada paciente</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-4 mb-4">
+        <a class="acceso" href="SvUsuarios">
+            <div class="acceso-icono"><i class="fas fa-user-cog"></i></div>
+            <div>
+                <h2>Usuarios</h2>
+                <p>Administrar quién puede ingresar al sistema</p>
+            </div>
+        </a>
+    </div>
+</div>
+
 <%@include file="components/bodyfinal.jsp"%>

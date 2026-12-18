@@ -2,51 +2,72 @@
 <%@include file="components/header.jsp"%>
 <%@include file="components/bodyprimeraparte.jsp"%>
 
-<h1>Alta Pacientes</h1>
+<div class="encabezado-pagina">
+    <div>
+        <h1>Nuevo paciente</h1>
+        <p>Completá los datos del paciente</p>
+    </div>
+</div>
 
-<form class="user" action="SvPacientes" method="POST">
-                                <div class="form-group col">
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="dni" name="dni"
-                                            placeholder="Dni">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="nombre" name="nombre"
-                                            placeholder="Nombre">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="apellido" name="apellido"
-                                            placeholder="Apellido">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="telefono" name="telefono"
-                                            placeholder="Telefono">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="direccion" name="direccion"
-                                            placeholder="Direccion">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="date" class="form-control form-control-user" id="fechaNac" name="fechaNac"
-                                            placeholder="Fecha de Nacimiento">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <select id="obraSocial" name="obraSocial" class="form-control">
-                                            <option value="">-- Seleccioná una opcion --</option>
-                                            <option value="Si">Si</option>
-                                            <option value="No">No</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="tipoSangre" name="tipoSangre"
-                                            placeholder="Tipo de Sangre">
-                                    </div>
-                                </div>
-                                
-                                <button class="btn btn-primary btn-user btn-block" type="submit">
-                                    Crear Paciente
-                                </button>
-                                
-</form>
+<div class="card mb-4">
+    <div class="card-body p-4">
+        <form class="formulario" action="SvPacientes" method="POST">
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="dni">DNI</label>
+                    <input type="text" class="form-control" id="dni" name="dni" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="fechaNac">Fecha de nacimiento</label>
+                    <input type="date" class="form-control" id="fechaNac" name="fechaNac" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="apellido">Apellido</label>
+                    <input type="text" class="form-control" id="apellido" name="apellido" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="telefono">Teléfono</label>
+                    <input type="text" class="form-control" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="direccion">Dirección</label>
+                    <input type="text" class="form-control" id="direccion" name="direccion" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="obraSocial">¿Tiene obra social?</label>
+                    <!-- El servlet lee este valor con Boolean.parseBoolean, por eso viaja "true" / "false" -->
+                    <select id="obraSocial" name="obraSocial" class="custom-select" required>
+                        <option value="">Seleccioná una opción</option>
+                        <option value="Si">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="tipoSangre">Tipo de sangre</label>
+                    <select id="tipoSangre" name="tipoSangre" class="custom-select" required>
+                        <option value="">Seleccioná una opción</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="pie-formulario">
+                <a href="SvPacientes" class="btn btn-light">Cancelar</a>
+                <button class="btn btn-primary" type="submit">Guardar paciente</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <%@include file="components/bodyfinal.jsp"%>

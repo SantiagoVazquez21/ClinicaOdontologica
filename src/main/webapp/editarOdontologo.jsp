@@ -3,46 +3,62 @@
 <%@include file="components/header.jsp"%>
 <%@include file="components/bodyprimeraparte.jsp"%>
 
-<h1>Edicion de Odontologos</h1>
-
 <% Odontologo odonto = (Odontologo) request.getSession().getAttribute("odontoEditar"); %>
 
-<form class="user" action="SvEditarOdontologo" method="POST">
-                                <div class="form-group col">
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="dni" name="dni"
-                                            placeholder="Dni" value="<%= odonto.getDni()%>">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="nombre" name="nombre"
-                                            placeholder="Nombre" value="<%= odonto.getNombre()%>">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="apellido" name="apellido"
-                                            placeholder="Apellido" value="<%= odonto.getApellido()%>">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="telefono" name="telefono"
-                                            placeholder="Telefono" value="<%= odonto.getTelefono()%>">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="direccion" name="direccion"
-                                            placeholder="Direccion" value="<%= odonto.getDireccion()%>">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="date" class="form-control form-control-user" id="fechaNac" name="fechaNac"
-                                            placeholder="Fecha de Nacimiento" value="<%= odonto.getFechaNacimiento()%>">
-                                    </div>
-                                    <div class="col-sm-6 mb-3">
-                                        <input type="text" class="form-control form-control-user" id="especialidad" name="especialidad"
-                                            placeholder="Especialidad" value="<%= odonto.getEspecialidad()%>">
-                                    </div>
-                                </div>
-                                
-                                <button class="btn btn-primary btn-user btn-block" type="submit">
-                                    Guardar Modificacion
-                                </button>
-                                
-</form>
+<div class="encabezado-pagina">
+    <div>
+        <h1>Editar odontólogo</h1>
+        <p>Modificá los datos y guardá los cambios</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body p-4">
+        <form class="formulario" action="SvEditarOdontologo" method="POST">
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="dni">DNI</label>
+                    <input type="text" class="form-control" id="dni" name="dni"
+                           value="<%= odonto.getDni()%>" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="fechaNac">Fecha de nacimiento</label>
+                    <input type="date" class="form-control" id="fechaNac" name="fechaNac"
+                           value="<%= odonto.getFechaNacimiento()%>" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre"
+                           value="<%= odonto.getNombre()%>" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="apellido">Apellido</label>
+                    <input type="text" class="form-control" id="apellido" name="apellido"
+                           value="<%= odonto.getApellido()%>" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="telefono">Teléfono</label>
+                    <input type="text" class="form-control" id="telefono" name="telefono"
+                           value="<%= odonto.getTelefono()%>" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="direccion">Dirección</label>
+                    <input type="text" class="form-control" id="direccion" name="direccion"
+                           value="<%= odonto.getDireccion()%>" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="especialidad">Especialidad</label>
+                    <input type="text" class="form-control" id="especialidad" name="especialidad"
+                           value="<%= odonto.getEspecialidad()%>" required>
+                </div>
+            </div>
+
+            <div class="pie-formulario">
+                <a href="SvOdontologos" class="btn btn-light">Cancelar</a>
+                <button class="btn btn-primary" type="submit">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <%@include file="components/bodyfinal.jsp"%>

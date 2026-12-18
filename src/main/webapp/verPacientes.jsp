@@ -5,89 +5,78 @@
 <%@include file="components/header.jsp"%>
 <%@include file="components/bodyprimeraparte.jsp"%>
 
-<!-- Begin Page Content -->
-                <div class="container-fluid">
+<div class="encabezado-pagina">
+    <div>
+        <h1>Pacientes</h1>
+        <p>Listado de pacientes registrados</p>
+    </div>
+    <a href="altaPacientes.jsp" class="btn btn-primary">
+        <i class="fas fa-plus mr-1"></i> Nuevo paciente
+    </a>
+</div>
 
-                    <!-- Page Heading -->
-                    <h1 class="h3 mb-2 text-gray-800">Ver Pacientes</h1>
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table tabla-clinica" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Paciente</th>
+                        <th>DNI</th>
+                        <th>Fecha de nac.</th>
+                        <th>Teléfono</th>
+                        <th>Dirección</th>
+                        <th>Obra social</th>
+                        <th>Tipo de sangre</th>
+                        <th class="text-right">Acciones</th>
+                    </tr>
+                </thead>
 
-                    <!-- DataTales Example -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Pacientes</h6>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
-                                    <thead>
-                                        <tr>
-                                            <th>Id</th>
-                                            <th>Nombre</th>
-                                            <th>Apellido</th>
-                                            <th>Dni</th>
-                                            <th>Fecha de Nacimiento</th>
-                                            <th>Telefono</th>
-                                            <th>Direccion</th>  
-                                            <th>Tiene Obra Social</th>  
-                                            <th>Tipo de Sangre</th> 
-                                            <th style="width: 210px;" >Accion</th>
-                                        </tr>
-                                    </thead>
-                                    <tfoot>
-                                        <tr>
-                                            <th>Id</th>
-                                            <th>Nombre</th>
-                                            <th>Apellido</th>
-                                            <th>Dni</th>
-                                            <th>Fecha de Nacimiento</th>
-                                            <th>Telefono</th>
-                                            <th>Direccion</th>  
-                                            <th>Tiene Obra Social</th>  
-                                            <th>Tipo de Sangre</th> 
-                                            <th style="width: 210px;" >Accion</th>
-                                        </tr>
-                                    </tfoot>
-                                    
-                                    <%
-                                        List<Paciente> listaPacientes = (List) request.getSession().getAttribute("listaPacientes");
-                                    %>
-                                    
-                                    <tbody>
-                                        <% for (Paciente paciente : listaPacientes) { %>
-                                        <tr>
-                                            <td><%= paciente.getId() %></td>
-                                            <td><%= paciente.getNombre() %></td>
-                                            <td><%= paciente.getApellido() %></td>
-                                            <td><%= paciente.getDni() %></td>
-                                            <td><%= paciente.getFechaNacimiento() %></td>
-                                            <td><%= paciente.getTelefono() %></td>
-                                            <td><%= paciente.getDireccion() %></td>
-                                            <td><%= paciente.isTieneOS() %></td>
-                                            <td><%= paciente.getTipoSangre() %></td>
-                                            <td style="display: flex; width: 230px;">
-                                                <form name="eliminar" action="SvEliminarPaciente" method="POST">
-                                                    <button type="submit" class="btn btn-primary btn-user btn-block" style="background-color: red; margin-right: 5px;"> 
-                                                        <i class="fas fa-trash-alt"></i> Eliminar
-                                                    </button>
-                                                    <input type="hidden" name="id" value="<%=paciente.getId()%>"></input>
-                                                </form>
-                                                <form name="editar" action="SvEditarPaciente" method="GET">
-                                                    <button type="submit" class="btn btn-primary btn-user btn-block" style="margin-left: 5px;"> 
-                                                        <i class="fas fa-pencil-alt"></i> Editar
-                                                    </button>
-                                                    <input type="hidden" name="id" value="<%=paciente.getId()%>"></input>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                        <% } %>
-                                    </tbody>
-                                </table>
+                <%
+                    List<Paciente> listaPacientes = (List) request.getSession().getAttribute("listaPacientes");
+                %>
+
+                <tbody>
+                    <% for (Paciente paciente : listaPacientes) { %>
+                    <tr>
+                        <td class="col-id"><%= paciente.getId() %></td>
+                        <td class="nombre"><%= paciente.getNombre() %> <%= paciente.getApellido() %></td>
+                        <td><%= paciente.getDni() %></td>
+                        <td><%= paciente.getFechaNacimiento() %></td>
+                        <td><%= paciente.getTelefono() %></td>
+                        <td><%= paciente.getDireccion() %></td>
+                        <td>
+                            <% if (paciente.isTieneOS()) { %>
+                                <span class="etiqueta etiqueta-si">Sí</span>
+                            <% } else { %>
+                                <span class="etiqueta etiqueta-no">No</span>
+                            <% } %>
+                        </td>
+                        <td><%= paciente.getTipoSangre() %></td>
+                        <td>
+                            <div class="acciones">
+                                <form name="editar" action="SvEditarPaciente" method="GET">
+                                    <input type="hidden" name="id" value="<%=paciente.getId()%>">
+                                    <button type="submit" class="btn-icono" title="Editar">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </button>
+                                </form>
+                                <form name="eliminar" action="SvEliminarPaciente" method="POST"
+                                      data-confirmar="¿Seguro que querés eliminar este paciente?">
+                                    <input type="hidden" name="id" value="<%=paciente.getId()%>">
+                                    <button type="submit" class="btn-icono peligro" title="Eliminar">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </form>
                             </div>
-                        </div>
-                    </div>
-
-                </div>
-                <!-- /.container-fluid -->
-
+                        </td>
+                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
 <%@include file="components/bodyfinal.jsp"%>
