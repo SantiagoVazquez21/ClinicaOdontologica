@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" role="img" aria-label="Ilustracion de un diente sano">
+  <!-- Fondo circular -->
+  <circle cx="160" cy="150" r="128" fill="#9FE1CB" opacity=".45"/>
+  <circle cx="160" cy="150" r="96" fill="#5DCAA5" opacity=".35"/>
+
+  <!-- Sombra en el piso -->
+  <ellipse cx="160" cy="262" rx="70" ry="9" fill="#085041" opacity=".15"/>
+
+  <!-- Diente -->
+  <path d="M160 74
+           C140 58 92 56 88 104
+           C85 136 100 150 104 182
+           C108 218 116 250 132 250
+           C148 250 146 204 160 204
+           C174 204 172 250 188 250
+           C204 250 212 218 216 182
+           C220 150 235 136 232 104
+           C228 56 180 58 160 74 Z"
+        fill="#ffffff" stroke="#085041" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Brillo -->
+  <path d="M110 104 C112 86 128 80 142 86" fill="none" stroke="#5DCAA5" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Carita -->
+  <circle cx="140" cy="132" r="6" fill="#085041"/>
+  <circle cx="180" cy="132" r="6" fill="#085041"/>
+  <path d="M144 152 Q160 166 176 152" fill="none" stroke="#085041" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="128" cy="150" r="7" fill="#F0997B" opacity=".55"/>
+  <circle cx="192" cy="150" r="7" fill="#F0997B" opacity=".55"/>
+
+  <!-- Destellos -->
+  <path d="M250 70 L255 84 L269 89 L255 94 L250 108 L245 94 L231 89 L245 84 Z" fill="#0F6E56"/>
+  <path d="M72 186 L75 195 L84 198 L75 201 L72 210 L69 201 L60 198 L69 195 Z" fill="#0F6E56"/>
+  <path d="M232 200 L234 206 L240 208 L234 210 L232 216 L230 210 L224 208 L230 206 Z" fill="#1D9E75"/>
+  <circle cx="86" cy="76" r="5" fill="#1D9E75"/>
+
+  <!-- Cruz de salud -->
+  <g transform="translate(228 132)">
+    <rect x="-16" y="-16" width="32" height="32" rx="9" fill="#0F6E56"/>
+    <rect x="-3.5" y="-10" width="7" height="20" rx="2" fill="#E1F5EE"/>
+    <rect x="-10" y="-3.5" width="20" height="7" rx="2" fill="#E1F5EE"/>
+  </g>
+</svg>
