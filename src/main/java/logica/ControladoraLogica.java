@@ -124,6 +124,50 @@ public class ControladoraLogica {
         
     }
 
+    public int calcularEdad(LocalDate fechaNacimiento) {
+      
+        int anio = fechaNacimiento.getYear();
+        int mes = fechaNacimiento.getMonthValue();
+        int dia = fechaNacimiento.getDayOfMonth();
+        int edad = LocalDate.now().getYear() - anio;
+        
+        if (edad != 18) {
+            return edad;
+        } else {
+            if (LocalDate.now().getMonthValue() - mes != 0) {
+                if (LocalDate.now().getMonthValue() - mes < 0) {
+                    edad = 17;
+                    return edad;
+                } else {
+                    edad = 18;
+                    return edad;
+                }
+            } else {
+                if (LocalDate.now().getDayOfMonth() - dia < 0) {
+                    edad = 17;
+                    return edad;
+                } else { return edad; }
+            }
+        }
+    }
+
+    public Responsable crearResponsable(String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fechaNacimiento) {
+        Responsable responsable = new Responsable();
+        responsable.setDni(dni);
+        responsable.setNombre(nombre);
+        responsable.setApellido(apellido);
+        responsable.setTelefono(telefono);
+        responsable.setDireccion(direccion);
+        responsable.setFechaNacimiento(fechaNacimiento);
+        
+        controlPersis.crearResponsable(responsable);
+        return responsable;
+    }
+
+    public void crearPacienteMenor(Paciente paciente) {
+        controlPersis.crearPaciente(paciente);
+    }
+
     public Horario crearHorario(String horarioInicio, String horarioFin) {
         Horario horario = new Horario();
         horario.setHorarioInicio(horarioInicio);

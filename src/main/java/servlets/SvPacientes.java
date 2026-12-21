@@ -51,9 +51,28 @@ public class SvPacientes extends HttpServlet {
         boolean tieneOS = Boolean.parseBoolean(tieneOSTexto);
         String tipoSangre = request.getParameter("tipoSangre");              
         
-        control.crearPaciente(dni, nombre, apellido, telefono, direccion, fechaNacimiento, tieneOS, tipoSangre);
+        int edad = control.calcularEdad(fechaNacimiento);
+        if (edad < 18) {
+            Paciente paciente = new Paciente();
+            paciente.setDni(dni);
+            paciente.setNombre(nombre);
+            paciente.setApellido(apellido);
+            paciente.setTelefono(telefono);
+            paciente.setDireccion(direccion);
+            paciente.setFechaNacimiento(fechaNacimiento);
+            paciente.setTieneOS(tieneOS);
+            paciente.setTipoSangre(tipoSangre);
+            
+            HttpSession misesion = request.getSession();
+            misesion.setAttribute("pacienteMenor", paciente);
+            
+            response.sendRedirect("altaResponsable.jsp");
+            
+        } else { 
+            control.crearPaciente(dni, nombre, apellido, telefono, direccion, fechaNacimiento, tieneOS, tipoSangre);
+            response.sendRedirect("index.jsp"); 
+        }
         
-        response.sendRedirect("index.jsp");
     }
 
     @Override

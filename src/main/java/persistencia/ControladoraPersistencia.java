@@ -4,6 +4,7 @@ import java.util.List;
 import logica.Horario;
 import logica.Odontologo;
 import logica.Paciente;
+import logica.Responsable;
 import logica.Usuario;
 import persistencia.exceptions.NonexistentEntityException;
 
@@ -103,6 +104,10 @@ public class ControladoraPersistencia {
         } catch (Exception ex) {
             System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
+    }
+
+    public void crearResponsable(Responsable responsable) {
+        responsableJpa.create(responsable);
     }
 
     public void crearHorario(Horario horario) {
