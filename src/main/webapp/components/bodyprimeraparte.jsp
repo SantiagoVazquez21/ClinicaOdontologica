@@ -41,7 +41,7 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="altaOdontologo.jsp" data-paginas="altaOdontologo.jsp">
+                <a class="nav-link" href="SvCargaUsuarioOdontologos" data-paginas="altaOdontologo.jsp">
                     <i class="fas fa-fw fa-plus"></i>
                     <span>Nuevo odontólogo</span>
                 </a>

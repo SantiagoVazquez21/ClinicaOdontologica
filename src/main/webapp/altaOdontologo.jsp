@@ -1,6 +1,10 @@
+<%@page import="logica.Usuario"%>
+<%@page import="java.util.List"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@include file="components/header.jsp"%>
 <%@include file="components/bodyprimeraparte.jsp"%>
+
+<% List<Usuario> listaUsuarios = (List) request.getSession().getAttribute("listaUsuariosOdontologos"); %>
 
 <div class="encabezado-pagina">
     <div>
@@ -41,6 +45,25 @@
                     <label for="especialidad">Especialidad</label>
                     <input type="text" class="form-control" id="especialidad" name="especialidad"
                            placeholder="Ortodoncia" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="horarioInicio">Horario de entrada</label>
+                    <input type="time" class="form-control" id="horarioInicio" name="horarioInicio"
+                           placeholder="09:00" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="horarioFin">Horario de salida</label>
+                    <input type="time" class="form-control" id="horarioFin" name="horarioFin"
+                           placeholder="19:00" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="usuario">Usuario</label>
+                    <select id="usuario" name="usuario" class="custom-select" required>
+                        <option value="">Seleccioná una opción</option>
+                        <% for (Usuario usu : listaUsuarios) { %>
+                        <option value="<%=usu.getIdUsuario()%>"><%=usu.getNombreUsu()%></option>
+                        <% } %>
+                    </select>
                 </div>
             </div>
 

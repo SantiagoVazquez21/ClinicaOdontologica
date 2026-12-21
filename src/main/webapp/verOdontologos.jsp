@@ -10,7 +10,7 @@
         <h1>Odontólogos</h1>
         <p>Profesionales registrados en la clínica</p>
     </div>
-    <a href="altaOdontologo.jsp" class="btn btn-primary">
+    <a href="SvCargaUsuarioOdontologos" class="btn btn-primary">
         <i class="fas fa-plus mr-1"></i> Nuevo odontólogo
     </a>
 </div>

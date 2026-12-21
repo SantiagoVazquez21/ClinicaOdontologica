@@ -41,7 +41,7 @@ public class ControladoraLogica {
         controlPersis.editarUsuario(usu);
     }
 
-    public void crearOdontologo(String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fechaNacimiento, String especialidad) {
+    public void crearOdontologo(String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fechaNacimiento, String especialidad, Horario horario, Usuario usuario) {
         
         Odontologo odonto = new Odontologo();
         odonto.setDni(dni);
@@ -51,6 +51,8 @@ public class ControladoraLogica {
         odonto.setDireccion(direccion);
         odonto.setFechaNacimiento(fechaNacimiento);
         odonto.setEspecialidad(especialidad);
+        odonto.setHorario(horario);
+        odonto.setUsu(usuario);
         
         controlPersis.crearOdontologo(odonto);
         
@@ -120,6 +122,26 @@ public class ControladoraLogica {
             }
         } return ingreso;
         
+    }
+
+    public Horario crearHorario(String horarioInicio, String horarioFin) {
+        Horario horario = new Horario();
+        horario.setHorarioInicio(horarioInicio);
+        horario.setHorarioFin(horarioFin);
+        
+        controlPersis.crearHorario(horario);
+        return horario;
+    }
+
+    public List<Usuario> traerUsuariosOdontologos() {
+        List<Usuario> listaUsuarios = controlPersis.traerUsuarios();
+        
+        List<Usuario> listaUsuariosOdontologos = new ArrayList<Usuario>();
+        for (Usuario usu : listaUsuarios) {
+            if (!usu.getRol().equals("Admin") && !usu.getRol().equals("Secretario")) {
+                listaUsuariosOdontologos.add(usu);
+            }
+        } return listaUsuariosOdontologos;
     }
 
 }

@@ -11,7 +11,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import logica.ControladoraLogica;
+import logica.Horario;
 import logica.Odontologo;
+import logica.Usuario;
 
 @WebServlet(name = "SvOdontologos", urlPatterns = {"/SvOdontologos"})
 public class SvOdontologos extends HttpServlet {
@@ -49,8 +51,15 @@ public class SvOdontologos extends HttpServlet {
         String fechaNacimientoTexto = request.getParameter("fechaNac");
         LocalDate fechaNacimiento = LocalDate.parse(fechaNacimientoTexto);
         String especialidad = request.getParameter("especialidad");
+        String horarioInicio = request.getParameter("horarioInicio");
+        String horarioFin = request.getParameter("horarioFin");
+        int idUsuario = Integer.parseInt(request.getParameter("usuario"));
+        Usuario usuario = control.traerUsuario(idUsuario);
         
-        control.crearOdontologo(dni, nombre, apellido, telefono, direccion, fechaNacimiento, especialidad);
+        Horario horario = control.crearHorario(horarioInicio, horarioFin);
+        
+        
+        control.crearOdontologo(dni, nombre, apellido, telefono, direccion, fechaNacimiento, especialidad, horario, usuario);
         
         response.sendRedirect("index.jsp");
     }

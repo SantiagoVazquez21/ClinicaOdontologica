@@ -1,6 +1,7 @@
 package persistencia;
 
 import java.util.List;
+import logica.Horario;
 import logica.Odontologo;
 import logica.Paciente;
 import logica.Usuario;
@@ -102,6 +103,10 @@ public class ControladoraPersistencia {
         } catch (Exception ex) {
             System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
+    }
+
+    public void crearHorario(Horario horario) {
+        horarioJpa.create(horario);
     }
 
 }
