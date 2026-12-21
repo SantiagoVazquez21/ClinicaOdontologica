@@ -42,8 +42,8 @@
                     <!-- El servlet lee este valor con Boolean.parseBoolean, por eso viaja "true" / "false" -->
                     <select id="obraSocial" name="obraSocial" class="custom-select" required>
                         <option value="">Seleccioná una opción</option>
-                        <option value="Si">Sí</option>
-                        <option value="No">No</option>
+                        <option value="true">Sí</option>
+                        <option value="false">No</option>
                     </select>
                 </div>
                 <div class="form-group col-md-6">

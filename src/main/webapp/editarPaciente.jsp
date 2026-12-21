@@ -50,8 +50,8 @@
                     <label for="obraSocial">¿Tiene obra social?</label>
                     <!-- Viene marcada la opción que el paciente ya tenía guardada -->
                     <select id="obraSocial" name="obraSocial" class="custom-select" required>
-                        <option value="Si" <%= paciente.isTieneOS() ? "selected" : "" %>>Sí</option>
-                        <option value="No" <%= paciente.isTieneOS() ? "" : "selected" %>>No</option>
+                        <option value="true" <%= paciente.isTieneOS() ? "selected" : "" %>>Sí</option>
+                        <option value="false" <%= paciente.isTieneOS() ? "" : "selected" %>>No</option>
                     </select>
                 </div>
                 <div class="form-group col-md-6">
