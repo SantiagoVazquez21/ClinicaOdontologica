@@ -5,6 +5,7 @@ import logica.Horario;
 import logica.Odontologo;
 import logica.Paciente;
 import logica.Responsable;
+import logica.Secretario;
 import logica.Turno;
 import logica.Usuario;
 import persistencia.exceptions.NonexistentEntityException;
@@ -129,6 +130,22 @@ public class ControladoraPersistencia {
 
     public List<Turno> traerTurnos() {
         return turnoJpa.findTurnoEntities();
+    }
+
+    public void crearSecretario(Secretario secre) {
+        secretarioJpa.create(secre);
+    }
+
+    public List<Secretario> traerSecretarios() {
+        return secretarioJpa.findSecretarioEntities();
+    }
+
+    public void eliminarSecretario(int id) {
+        try {
+            secretarioJpa.destroy(id);
+        } catch (NonexistentEntityException ex) {
+            System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }
 
 }

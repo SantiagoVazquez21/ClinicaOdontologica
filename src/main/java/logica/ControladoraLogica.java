@@ -207,4 +207,38 @@ public class ControladoraLogica {
         } return listaUsuariosOdontologos;
     }
 
+    public List<Usuario> traerUsuariosSecretarios() {
+        List<Usuario> listaUsuarios = controlPersis.traerUsuarios();
+        
+        List<Usuario> listaUsuariosSecretarios = new ArrayList<Usuario>();
+        for (Usuario usu : listaUsuarios) {
+            if (!usu.getRol().equals("Admin") && !usu.getRol().equals("Odontologo")) {
+                listaUsuariosSecretarios.add(usu);
+            }
+        } return listaUsuariosSecretarios;
+    }
+
+    public void crearSecretario(String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fechaNacimiento, String sector, Usuario usuario) {
+        
+        Secretario secre = new Secretario();
+        secre.setDni(dni);
+        secre.setNombre(nombre);
+        secre.setApellido(apellido);
+        secre.setTelefono(telefono);
+        secre.setDireccion(direccion);
+        secre.setFechaNacimiento(fechaNacimiento);
+        secre.setSector(sector);
+        secre.setUsu(usuario);
+        
+        controlPersis.crearSecretario(secre);
+    }
+
+    public List<Secretario> traerSecretarios() {
+        return controlPersis.traerSecretarios();
+    }
+
+    public void eliminarSecretario(int id) {
+        controlPersis.eliminarSecretario(id);
+    }
+
 }

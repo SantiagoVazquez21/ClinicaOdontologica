@@ -20,6 +20,15 @@
         </a>
     </div>
     <div class="col-md-6 col-xl-4 mb-4">
+        <a class="acceso" href="SvSecretario">
+            <div class="acceso-icono"><i class="fas fa-user-tie"></i></div>
+            <div>
+                <h2>Secretarios</h2>
+                <p>Ver, editar y dar de alta secretarios</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-4 mb-4">
         <a class="acceso" href="SvPacientes">
             <div class="acceso-icono"><i class="fas fa-users"></i></div>
             <div>

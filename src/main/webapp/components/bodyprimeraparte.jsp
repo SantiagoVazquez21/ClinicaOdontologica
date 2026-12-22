@@ -49,6 +49,22 @@
 
             <hr class="sidebar-divider">
 
+            <div class="sidebar-heading">Secretarios</div>
+            <li class="nav-item">
+                <a class="nav-link" href="SvSecretario" data-paginas="verSecretarios.jsp">
+                    <i class="fas fa-fw fa-user-tie"></i>
+                    <span>Listado</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="SvCargaUsuarioSecretarios" data-paginas="altaSecretario.jsp">
+                    <i class="fas fa-fw fa-plus"></i>
+                    <span>Nuevo secretario</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+
             <div class="sidebar-heading">Pacientes</div>
             <li class="nav-item">
                 <a class="nav-link" href="SvPacientes" data-paginas="verPacientes.jsp editarPaciente.jsp">
