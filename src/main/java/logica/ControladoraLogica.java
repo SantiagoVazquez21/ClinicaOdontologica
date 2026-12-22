@@ -188,6 +188,14 @@ public class ControladoraLogica {
         controlPersis.crearTurno(turno);
     }
 
+    public void eliminarTurno(int id) {
+        controlPersis.eliminarTurno(id);
+    }
+
+    public List<Turno> traerTurnos() {
+        return controlPersis.traerTurnos();
+    }
+
     public List<Usuario> traerUsuariosOdontologos() {
         List<Usuario> listaUsuarios = controlPersis.traerUsuarios();
         

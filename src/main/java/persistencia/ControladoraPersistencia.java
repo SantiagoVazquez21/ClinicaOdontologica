@@ -119,4 +119,16 @@ public class ControladoraPersistencia {
         turnoJpa.create(turno);
     }
 
+    public void eliminarTurno(int id) {
+        try {
+            turnoJpa.destroy(id);
+        } catch (NonexistentEntityException ex) {
+            System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
+    public List<Turno> traerTurnos() {
+        return turnoJpa.findTurnoEntities();
+    }
+
 }

@@ -37,6 +37,15 @@
             </div>
         </a>
     </div>
+    <div class="col-md-6 col-xl-4 mb-4">
+        <a class="acceso" href="SvTurno">
+            <div class="acceso-icono"><i class="fas fa-calendar-check"></i></div>
+            <div>
+                <h2>Turnos</h2>
+                <p>Consultar y agregar nuevos turnos</p>
+            </div>
+        </a>
+    </div>
 </div>
 
 <%@include file="components/bodyfinal.jsp"%>

@@ -63,7 +63,7 @@
             </div>
 
             <div class="pie-formulario">
-                <a href="index.jsp" class="btn btn-light">Cancelar</a>
+                <a href="SvTurno" class="btn btn-light">Cancelar</a>
                 <button class="btn btn-primary" type="submit">Guardar turno</button>
             </div>
         </form>

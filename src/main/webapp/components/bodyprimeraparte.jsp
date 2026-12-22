@@ -82,6 +82,12 @@
             <hr class="sidebar-divider">
 
             <div class="sidebar-heading">Turnos</div>
+            <li class="nav-item">
+                <a class="nav-link" href="SvTurno" data-paginas="verTurnos.jsp">
+                    <i class="fas fa-fw fa-calendar-check"></i>
+                    <span>Listado</span>
+                </a>
+            </li>
 
             <li class="nav-item">
                 <a class="nav-link" href="altaTurno.jsp" data-paginas="altaTurno.jsp">

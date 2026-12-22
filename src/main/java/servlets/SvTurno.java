@@ -6,10 +6,14 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import logica.ControladoraLogica;
 import logica.Odontologo;
 import logica.Paciente;
+import logica.Turno;
 
 @WebServlet(name = "SvTurno", urlPatterns = {"/SvTurno"})
 public class SvTurno extends HttpServlet {
@@ -24,6 +28,14 @@ public class SvTurno extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        
+        List<Turno> listaTurnos = new ArrayList<Turno>();
+        listaTurnos = control.traerTurnos();
+        
+        HttpSession misesion = request.getSession();
+        misesion.setAttribute("listaTurnos", listaTurnos);
+        
+        response.sendRedirect("verTurnos.jsp");
         
     }
 
