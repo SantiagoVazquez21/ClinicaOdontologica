@@ -5,6 +5,7 @@ import logica.Horario;
 import logica.Odontologo;
 import logica.Paciente;
 import logica.Responsable;
+import logica.Turno;
 import logica.Usuario;
 import persistencia.exceptions.NonexistentEntityException;
 
@@ -112,6 +113,10 @@ public class ControladoraPersistencia {
 
     public void crearHorario(Horario horario) {
         horarioJpa.create(horario);
+    }
+
+    public void crearTurno(Turno turno) {
+        turnoJpa.create(turno);
     }
 
 }

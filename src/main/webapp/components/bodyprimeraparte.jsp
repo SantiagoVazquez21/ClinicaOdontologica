@@ -79,6 +79,17 @@
                 </a>
             </li>
 
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">Turnos</div>
+
+            <li class="nav-item">
+                <a class="nav-link" href="altaTurno.jsp" data-paginas="altaTurno.jsp">
+                    <i class="fas fa-fw fa-plus"></i>
+                    <span>Nuevo turno</span>
+                </a>
+            </li>
+
             <hr class="sidebar-divider d-none d-md-block">
 
             <!-- Botón para achicar el menú (escritorio) -->

@@ -177,6 +177,17 @@ public class ControladoraLogica {
         return horario;
     }
 
+    public void crearTurno(LocalDate fecha, String hora, String afeccion, Odontologo odonto, Paciente paciente) {
+        Turno turno = new Turno();
+        turno.setFechaTurno(fecha);
+        turno.setHoraTurno(hora);
+        turno.setAfeccion(afeccion);
+        turno.setOdontologo(odonto);
+        turno.setPaciente(paciente);
+        
+        controlPersis.crearTurno(turno);
+    }
+
     public List<Usuario> traerUsuariosOdontologos() {
         List<Usuario> listaUsuarios = controlPersis.traerUsuarios();
         
