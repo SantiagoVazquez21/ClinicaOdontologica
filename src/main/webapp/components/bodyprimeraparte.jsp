@@ -4,6 +4,8 @@
     <!-- Validacion Sesion -->
     <% HttpSession misesion = request.getSession();
         String usuario = (String) request.getSession().getAttribute("usuario");
+        String rol = (String) request.getSession().getAttribute("rol");
+        
         
         if (usuario == null) {
             response.sendRedirect("sinLogin.jsp");
@@ -30,7 +32,9 @@
                     <span>Inicio</span>
                 </a>
             </li>
-
+            
+            <% if (rol.equals("Admin")) { %>
+            
             <hr class="sidebar-divider">
 
             <div class="sidebar-heading">Odontólogos</div>
@@ -46,7 +50,10 @@
                     <span>Nuevo odontólogo</span>
                 </a>
             </li>
-
+            
+            <% } %>
+            <% if (rol.equals("Admin")) { %>
+            
             <hr class="sidebar-divider">
 
             <div class="sidebar-heading">Secretarios</div>
@@ -62,7 +69,10 @@
                     <span>Nuevo secretario</span>
                 </a>
             </li>
-
+            
+            <% } %>  
+            <% if (rol.equals("Admin") || rol.equals("Secretario")) { %>
+            
             <hr class="sidebar-divider">
 
             <div class="sidebar-heading">Pacientes</div>
@@ -78,7 +88,10 @@
                     <span>Nuevo paciente</span>
                 </a>
             </li>
-
+            
+            <% } %>            
+            <% if (rol.equals("Admin")) { %>
+            
             <hr class="sidebar-divider">
 
             <div class="sidebar-heading">Usuarios</div>
@@ -94,7 +107,10 @@
                     <span>Nuevo usuario</span>
                 </a>
             </li>
-
+            
+            <% } %>          
+            <% if (rol.equals("Admin") || rol.equals("Secretario") || rol.equals("Odontologo")) { %>
+            
             <hr class="sidebar-divider">
 
             <div class="sidebar-heading">Turnos</div>
@@ -104,14 +120,19 @@
                     <span>Listado</span>
                 </a>
             </li>
-
+            
+            <% } %>           
+            <% if (rol.equals("Admin") || rol.equals("Secretario")) { %>
+            
             <li class="nav-item">
                 <a class="nav-link" href="altaTurno.jsp" data-paginas="altaTurno.jsp">
                     <i class="fas fa-fw fa-plus"></i>
                     <span>Nuevo turno</span>
                 </a>
             </li>
-
+            
+            <% } %>
+            
             <hr class="sidebar-divider d-none d-md-block">
 
             <!-- Botón para achicar el menú (escritorio) -->

@@ -200,6 +200,22 @@ public class ControladoraLogica {
         return controlPersis.traerTurnos();
     }
 
+    public String traerRolUsuario(String usuario, String contrasenia) {
+        
+        List<Usuario> listaUsuarios = new ArrayList<Usuario>();
+        listaUsuarios = controlPersis.traerUsuarios();
+        
+        String rol= "";
+        
+        for (Usuario usu : listaUsuarios) {
+            if (usu.getNombreUsu().equals(usuario)) {
+                if (usu.getContrasenia().equals(contrasenia)) {
+                   rol = usu.getRol();
+                }
+            }
+        } return rol;
+    }
+
     public List<Usuario> traerUsuariosOdontologos() {
         List<Usuario> listaUsuarios = controlPersis.traerUsuarios();
         

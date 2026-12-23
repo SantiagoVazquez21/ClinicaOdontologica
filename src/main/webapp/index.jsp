@@ -10,6 +10,7 @@
 </div>
 
 <div class="row">
+    <% if (rol.equals("Admin")) { %>
     <div class="col-md-6 col-xl-4 mb-4">
         <a class="acceso" href="SvOdontologos">
             <div class="acceso-icono"><i class="fas fa-user-md"></i></div>
@@ -19,6 +20,8 @@
             </div>
         </a>
     </div>
+    <% } %>
+    <% if (rol.equals("Admin")) { %>
     <div class="col-md-6 col-xl-4 mb-4">
         <a class="acceso" href="SvSecretario">
             <div class="acceso-icono"><i class="fas fa-user-tie"></i></div>
@@ -28,6 +31,8 @@
             </div>
         </a>
     </div>
+    <% } %>
+    <% if (rol.equals("Admin") || rol.equals("Secretario")) { %>
     <div class="col-md-6 col-xl-4 mb-4">
         <a class="acceso" href="SvPacientes">
             <div class="acceso-icono"><i class="fas fa-users"></i></div>
@@ -37,6 +42,8 @@
             </div>
         </a>
     </div>
+    <% } %>
+    <% if (rol.equals("Admin")) { %>
     <div class="col-md-6 col-xl-4 mb-4">
         <a class="acceso" href="SvUsuarios">
             <div class="acceso-icono"><i class="fas fa-user-cog"></i></div>
@@ -46,6 +53,8 @@
             </div>
         </a>
     </div>
+    <% } %>
+    <% if (rol.equals("Admin") || rol.equals("Secretario") || rol.equals("Odontologo")) { %>
     <div class="col-md-6 col-xl-4 mb-4">
         <a class="acceso" href="SvTurno">
             <div class="acceso-icono"><i class="fas fa-calendar-check"></i></div>
@@ -55,6 +64,7 @@
             </div>
         </a>
     </div>
+    <% } %>
 </div>
 
 <%@include file="components/bodyfinal.jsp"%>

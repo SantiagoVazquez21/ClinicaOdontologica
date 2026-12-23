@@ -32,13 +32,15 @@ public class SvLogin extends HttpServlet {
         String usuario = request.getParameter("usuario");
         String contrasenia = request.getParameter("contrasenia");
         
-        boolean validacion = false;
+        boolean validacion;
         validacion = control.comprobarIngreso(usuario, contrasenia);
         
+        String rol = control.traerRolUsuario(usuario, contrasenia);
+        
         if (validacion == true) {
-            
             HttpSession misesion = request.getSession();
             misesion.setAttribute("usuario", usuario);
+            misesion.setAttribute("rol", rol);          
             
             response.sendRedirect("index.jsp");
         } else { response.sendRedirect("loginError.jsp"); }
