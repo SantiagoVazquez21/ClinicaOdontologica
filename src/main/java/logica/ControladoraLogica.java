@@ -245,6 +245,14 @@ public class ControladoraLogica {
         controlPersis.eliminarSecretario(id);
     }
 
+    public Secretario traerSecretario(int id) {
+        return controlPersis.traerSecretario(id);
+    }
+
+    public void editarSecretario(Secretario secre) {
+        controlPersis.editarSecretario(secre);
+    }
+
     public void editarTurno(Turno turno) {
         controlPersis.editarTurno(turno);
     }

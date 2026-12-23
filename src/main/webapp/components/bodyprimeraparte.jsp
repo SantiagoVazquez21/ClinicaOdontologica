@@ -51,7 +51,7 @@
 
             <div class="sidebar-heading">Secretarios</div>
             <li class="nav-item">
-                <a class="nav-link" href="SvSecretario" data-paginas="verSecretarios.jsp">
+                <a class="nav-link" href="SvSecretario" data-paginas="verSecretarios.jsp editarSecretario.jsp">
                     <i class="fas fa-fw fa-user-tie"></i>
                     <span>Listado</span>
                 </a>

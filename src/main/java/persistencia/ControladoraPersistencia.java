@@ -152,6 +152,18 @@ public class ControladoraPersistencia {
         }
     }
 
+    public Secretario traerSecretario(int id) {
+        return secretarioJpa.findSecretario(id);
+    }
+
+    public void editarSecretario(Secretario secre) {
+        try {
+            secretarioJpa.edit(secre);
+        } catch (Exception ex) {
+            System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
     public void editarTurno(Turno turno) {
         try {
             turnoJpa.edit(turno);

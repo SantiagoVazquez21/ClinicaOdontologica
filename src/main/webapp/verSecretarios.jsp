@@ -48,6 +48,12 @@
                         <td><span class="etiqueta etiqueta-neutra"><%= secre.getSector() %></span></td>
                         <td>
                             <div class="acciones">
+                                <form name="editar" action="SvEditarSecretario" method="GET">
+                                    <input type="hidden" name="id" value="<%=secre.getId()%>">
+                                    <button type="submit" class="btn-icono" title="Editar">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </button>
+                                </form>
                                 <form name="eliminar" action="SvEliminarSecretario" method="POST"
                                       data-confirmar="¿Seguro que querés eliminar este odontólogo?">
                                     <input type="hidden" name="id" value="<%=secre.getId()%>">
