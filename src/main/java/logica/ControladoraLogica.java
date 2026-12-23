@@ -192,6 +192,10 @@ public class ControladoraLogica {
         controlPersis.eliminarTurno(id);
     }
 
+    public Turno traerTurno(int id) {
+        return controlPersis.traerTurno(id);
+    }
+
     public List<Turno> traerTurnos() {
         return controlPersis.traerTurnos();
     }
@@ -239,6 +243,10 @@ public class ControladoraLogica {
 
     public void eliminarSecretario(int id) {
         controlPersis.eliminarSecretario(id);
+    }
+
+    public void editarTurno(Turno turno) {
+        controlPersis.editarTurno(turno);
     }
 
 }

@@ -46,6 +46,12 @@
                         <td><%= turno.getOdontologo().getNombre() %> <%= turno.getOdontologo().getApellido() %></td>
                         <td>
                             <div class="acciones">
+                                <form name="editar" action="SvEditarTurno" method="GET">
+                                    <input type="hidden" name="id" value="<%=turno.getIdTurno()%>">
+                                    <button type="submit" class="btn-icono" title="Editar">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </button>
+                                </form>
                                 <form name="eliminar" action="SvEliminarTurno" method="POST"
                                       data-confirmar="¿Seguro que querés eliminar este turno?">
                                     <input type="hidden" name="id" value="<%=turno.getIdTurno()%>">

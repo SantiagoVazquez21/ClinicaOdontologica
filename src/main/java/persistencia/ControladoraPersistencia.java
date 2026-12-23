@@ -128,6 +128,10 @@ public class ControladoraPersistencia {
         }
     }
 
+    public Turno traerTurno(int id) {
+        return turnoJpa.findTurno(id);
+    }
+
     public List<Turno> traerTurnos() {
         return turnoJpa.findTurnoEntities();
     }
@@ -144,6 +148,14 @@ public class ControladoraPersistencia {
         try {
             secretarioJpa.destroy(id);
         } catch (NonexistentEntityException ex) {
+            System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
+    public void editarTurno(Turno turno) {
+        try {
+            turnoJpa.edit(turno);
+        } catch (Exception ex) {
             System.getLogger(ControladoraPersistencia.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }

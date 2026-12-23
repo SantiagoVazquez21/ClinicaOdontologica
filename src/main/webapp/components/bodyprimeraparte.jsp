@@ -99,7 +99,7 @@
 
             <div class="sidebar-heading">Turnos</div>
             <li class="nav-item">
-                <a class="nav-link" href="SvTurno" data-paginas="verTurnos.jsp">
+                <a class="nav-link" href="SvTurno" data-paginas="verTurnos.jsp editarTurno.jsp">
                     <i class="fas fa-fw fa-calendar-check"></i>
                     <span>Listado</span>
                 </a>
